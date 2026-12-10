@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Massage Therapeutics: Beginning Massage — Interactive Master Quiz</title>
+<style>
+  :root {
+    --primary: #1e4d6b;
+    --primary-dark: #14364d;
+    --primary-light: #e8f1f6;
+    --accent: #2a7b88;
+    --bg: #f4f7f9;
+    --card: #ffffff;
+    --text: #1f2933;
+    --muted: #616e7c;
+    --border: #d9e2ec;
+    --correct-bg: #e6f6ec;
+    --correct-border: #27ab66;
+    --correct-text: #146c3e;
+    --wrong-bg: #fde8e8;
+    --wrong-border: #e12d39;
+    --wrong-text: #9b1c1c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    color: #fff;
+    padding: 24px 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+  header h1 {
+    margin: 0 0 6px 0;
+    font-size: 1.55rem;
+    font-weight: 700;
+  }
+  header p {
+    margin: 0;
+    opacity: 0.92;
+    font-size: 0.95rem;
+  }
+  .controls-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin: 20px auto;
+    box-shadow: 0 2px 6px rgba(16, 42, 67, 0.05);
+  }
+  .controls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    align-items: end;
+  }
+  label.ctrl-label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  select, input[type="number"], input[type="text"] {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: var(--text);
+    background: #fff;
+  }
+  .toggles-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    align-items: center;
+    justify-content: space-between;
+  }
+  .checkbox-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.92rem;
+    cursor: pointer;
+    user-select: none;
+  }
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    transition: background 0.15s, transform 0.05s;
+  }
+  button:active { transform: translateY(1px); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-secondary { background: var(--primary-light); color: var(--primary); }
+  .btn-secondary:hover { background: #d5e6f0; }
+  .btn-success { background: #1f8b4c; color: #fff; }
+  .btn-success:hover { background: #176b3a; }
+
+  .sticky-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 0;
+  }
+  .sticky-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .progress-pill {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+
+  .results-banner {
+    display: none;
+    background: var(--card);
+    border: 2px solid var(--primary);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px auto;
+  }
+  .results-banner.visible { display: block; }
+  .score-hero {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .score-big {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .cat-breakdown {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .cat-stat {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.86rem;
+  }
+  .cat-stat strong { display: block; color: var(--primary); margin-bottom: 2px; }
+
+  .question-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 4px rgba(16, 42, 67, 0.04);
+  }
+  .question-card.graded-correct {
+    border-color: var(--correct-border);
+    background: #fbfffc;
+  }
+  .question-card.graded-wrong {
+    border-color: var(--wrong-border);
+    background: #fffafa;
+  }
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .q-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    background: var(--primary-light);
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .q-title {
+    font-size: 1.04rem;
+    font-weight: 600;
+    margin: 0 0 12px 0;
+  }
+  .options-list {
+    display: grid;
+    gap: 8px;
+  }
+  .option-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s;
+  }
+  .option-item:hover {
+    background: #f8fbfd;
+    border-color: #9fb3c8;
+  }
+  .option-item.selected {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    font-weight: 500;
+  }
+  .option-item.correct-opt {
+    background: var(--correct-bg);
+    border-color: var(--correct-border);
+    color: var(--correct-text);
+    font-weight: 600;
+  }
+  .option-item.wrong-opt {
+    background: var(--wrong-bg);
+    border-color: var(--wrong-border);
+    color: var(--wrong-text);
+  }
+  .option-item input[type="radio"] {
+    margin-top: 3px;
+    accent-color: var(--primary);
+  }
+  .feedback-note {
+    margin-top: 10px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  .feedback-note.ok { background: var(--correct-bg); color: var(--correct-text); }
+  .feedback-note.bad { background: var(--wrong-bg); color: var(--wrong-text); }
+
+  footer {
+    text-align: center;
+    padding: 28px 16px;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>Advanced Massage Therapeutics: Beginning Massage</h1>
+    <p>Interactive Self-Grading Master Practice Quiz &bull; 234 Deduplicated Questions (Categories A–E)</p>
+  </div>
+</header>
+
+<div class="sticky-bar">
+  <div class="container sticky-inner">
+    <div class="progress-pill" id="progressPill">Answered: 0 / 0</div>
+    <div class="btn-group">
+      <button class="btn-secondary" onclick="startNewQuiz()">New / Shuffle Test</button>
+      <button class="btn-success" onclick="gradeQuiz()">Submit &amp; Grade Quiz</button>
+    </div>
+  </div>
+</div>
+
+<main class="container">
+  <section class="controls-card">
+    <div class="controls-grid">
+      <div>
+        <label class="ctrl-label" for="catSelect">Category Filter</label>
+        <select id="catSelect" onchange="startNewQuiz()">
+          <option value="ALL">All Categories (A–E)</option>
+          <option value="A">Category A: Terminology, Planes &amp; Connective Tissue</option>
+          <option value="B">Category B: Skeletal System &amp; Bony Landmarks</option>
+          <option value="C">Category C: Upper Back, Neck &amp; Shoulder Muscles</option>
+          <option value="D">Category D: Hip, Thigh &amp; Lower Extremity Muscles</option>
+          <option value="E">Category E: History, Strokes, Techniques &amp; Contraindications</option>
+        </select>
+      </div>
+      <div>
+        <label class="ctrl-label" for="lenSelect">Test Length</label>
+        <select id="lenSelect" onchange="toggleCustomLen(); startNewQuiz();">
+          <option value="25">25 Questions (Quick Practice)</option>
+          <option value="50" selected>50 Questions (Standard Exam)</option>
+          <option value="100">100 Questions (Extended Review)</option>
+          <option value="ALL">All Matching Questions</option>
+          <option value="CUSTOM">Custom Count...</option>
+        </select>
+      </div>
+      <div id="customLenWrap" style="display:none;">
+        <label class="ctrl-label" for="customLenInput">Custom Question Count</label>
+        <input type="number" id="customLenInput" min="1" max="234" value="30" onchange="startNewQuiz()">
+      </div>
+      <div>
+        <label class="ctrl-label" for="studentName">Student Name (Optional)</label>
+        <input type="text" id="studentName" placeholder="Enter your name">
+      </div>
+    </div>
+
+    <div class="toggles-row">
+      <div style="display:flex; flex-wrap:wrap; gap:16px;">
+        <label class="checkbox-inline">
+          <input type="checkbox" id="shuffleQ" checked onchange="startNewQuiz()"> Shuffle Questions
+        </label>
+        <label class="checkbox-inline">
+          <input type="checkbox" id="shuffleOpts" onchange="startNewQuiz()"> Shuffle A–D Choices
+        </label>
+        <label class="checkbox-inline">
+          <input type="checkbox" id="instantMode"> Instant Answer Feedback
+        </label>
+      </div>
+      <div class="btn-group">
+        <button class="btn-secondary" id="missedOnlyBtn" style="display:none;" onclick="toggleMissedFilter()">Show Missed Only</button>
+        <button class="btn-primary" onclick="startNewQuiz()">Generate Test</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="results-banner" id="resultsBanner">
+    <div class="score-hero">
+      <div>
+        <div style="font-size:0.85rem; text-transform:uppercase; color:var(--muted); font-weight:700;" id="resultHeaderLabel">Quiz Results</div>
+        <div class="score-big" id="scoreBig">0 / 0 (0%)</div>
+      </div>
+      <div class="btn-group">
+        <button class="btn-secondary" onclick="retryMissed()">Retake Missed Questions</button>
+        <button class="btn-primary" onclick="startNewQuiz()">Start Fresh Test</button>
+      </div>
+    </div>
+    <div class="cat-breakdown" id="catBreakdown"></div>
+  </section>
+
+  <div id="quizContainer"></div>
+</main>
+
+<footer>
+  Advanced Massage Therapeutics: Beginning Massage &bull; Self-Grading Master Question Bank
+</footer>
+
+<script>
+const CATEGORY_NAMES = {
+  A: "Cat A: Terminology & Planes",
+  B: "Cat B: Skeletal & Landmarks",
+  C: "Cat C: Upper Body & Trunk",
+  D: "Cat D: Hip & Lower Extremity",
+  E: "Cat E: Strokes & Contraindications"
+};
+
+const QUESTION_BANK = [{"cat": "A", "q": "Define physiology.", "opts": ["The study of massage", "The study of the structure of the body", "The study of the function of the body", "All of the above"], "ans": 2, "exp": "The study of the function of the body"}, {"cat": "A", "q": "Anatomy is defined as:", "opts": ["The study of the structure", "The study of the function", "How the body works", "Physiological function of the body"], "ans": 0, "exp": "The study of the structure"}, {"cat": "A", "q": "What does superior mean?", "opts": ["Toward the midline", "Toward the head", "Toward the side", "Toward the feet"], "ans": 1, "exp": "Toward the head"}, {"cat": "A", "q": "Inferior means:", "opts": ["Toward the head", "Toward the feet", "Away from the midline", "Closer to the midline"], "ans": 1, "exp": "Toward the feet"}, {"cat": "A", "q": "Name the opposite of depression.", "opts": ["Upward rotation", "Downward rotation", "Posterior", "Elevation"], "ans": 3, "exp": "Elevation"}, {"cat": "A", "q": "What is the opposite of elevation?", "opts": ["Upward", "Delevation", "Suppression", "Depression"], "ans": 3, "exp": "Depression"}, {"cat": "A", "q": "Name the plane that divides the body into upper and lower sections.", "opts": ["Frontal", "Coronal", "Horizontal", "Sagittal"], "ans": 2, "exp": "Horizontal"}, {"cat": "A", "q": "Name the plane that divides the body into front and back sides:", "opts": ["Frontal", "Sagittal", "Horizontal", "Midsagittal"], "ans": 0, "exp": "Frontal"}, {"cat": "A", "q": "Name the plane that divides the body into equal left and right halves.", "opts": ["Sagittal", "Midfrontal", "Midhorizontal", "Midsagittal"], "ans": 3, "exp": "Midsagittal"}, {"cat": "A", "q": "The back would be considered what on the body?", "opts": ["Anterior", "Posterior", "Inferior", "Distal"], "ans": 1, "exp": "Posterior"}, {"cat": "A", "q": "If something is posterior then it is:", "opts": ["Toward the surface", "Toward the front", "Toward the back", "Toward the feet"], "ans": 2, "exp": "Toward the back"}, {"cat": "A", "q": "In anatomical position, the arms are:", "opts": ["Above the head", "Folded", "Abducted", "To the side"], "ans": 3, "exp": "To the side"}, {"cat": "A", "q": "Name the position that describes the client face up.", "opts": ["Supine", "Prone", "Flexed", "Dorsiflexed"], "ans": 0, "exp": "Supine"}, {"cat": "A", "q": "Name the opposite of lateral rotation.", "opts": ["Downward rotation", "Medial rotation", "Upward rotation", "Elevation"], "ans": 1, "exp": "Medial rotation"}, {"cat": "A", "q": "Define protraction.", "opts": ["To pull forward", "To pull back", "To move higher", "Increasing the angle of the joint"], "ans": 0, "exp": "To pull forward"}, {"cat": "A", "q": "If something is away from the midline it is:", "opts": ["Midliner", "Lateral", "Medial", "Proximal"], "ans": 1, "exp": "Lateral"}, {"cat": "A", "q": "Adduction means:", "opts": ["Toward the midline", "Superior", "Away from the midline", "Toward the front"], "ans": 0, "exp": "Toward the midline"}, {"cat": "A", "q": "What action moves the arm away from the midline?", "opts": ["Adduction", "Abduction", "Hip flexion", "Lateral rotation of the femur"], "ans": 1, "exp": "Abduction"}, {"cat": "A", "q": "What is another word for \"away from the trunk\"?", "opts": ["Paraspinal", "Distal", "Proximal", "Medial"], "ans": 1, "exp": "Distal"}, {"cat": "A", "q": "Name the body part distal to the elbow.", "opts": ["Scapula", "Clavicle", "Metacarpals", "Lesser trochanter"], "ans": 2, "exp": "Metacarpals"}, {"cat": "A", "q": "Extension is best described as:", "opts": ["Increasing the angle of the joint", "Decreasing the angle of the joint", "Bringing the body back into the plane", "Opposite of elevation"], "ans": 0, "exp": "Increasing the angle of the joint"}, {"cat": "A", "q": "What is the opposite of pronation?", "opts": ["Rotation", "Extension", "Supination", "Dorsiflexion"], "ans": 2, "exp": "Supination"}, {"cat": "A", "q": "Name the opposite action of supination.", "opts": ["Supextension", "Flexion", "Pronation", "Rotation"], "ans": 2, "exp": "Pronation"}, {"cat": "A", "q": "Name the opposite of plantarflexion.", "opts": ["Dorsiflexion", "Plantarextension", "Adduction", "Elevation"], "ans": 0, "exp": "Dorsiflexion"}, {"cat": "A", "q": "Define antagonist.", "opts": ["The main muscle involved during the contracture", "The opposite muscle involved during the contracture", "The muscle or muscles that assist the prime mover", "The action of the bicep femoris"], "ans": 1, "exp": "The opposite muscle involved during the contracture"}, {"cat": "A", "q": "A muscle that assists the prime mover when doing a movement is called what?", "opts": ["An extensor", "A synergist", "An antagonist", "An adductor"], "ans": 1, "exp": "A synergist"}, {"cat": "A", "q": "What connects the muscle to the bone?", "opts": ["Ligaments", "Tendons", "Bones", "Periosteum"], "ans": 1, "exp": "Tendons"}, {"cat": "A", "q": "The thoracolumbar aponeurosis is?", "opts": ["A muscle", "Connective tissue", "An attachment site for the teres major", "A sacral bone"], "ans": 1, "exp": "Connective tissue"}, {"cat": "A", "q": "Name the plane that divides the body into left and right sides.", "opts": ["Sagittal", "Midfrontal", "Midcoronal", "Midhorizontal"], "ans": 0, "exp": "Sagittal"}, {"cat": "A", "q": "Name the opposite of prone?", "opts": ["Supine", "Supination", "Flexion", "Dorsiflexion"], "ans": 0, "exp": "Supine"}, {"cat": "A", "q": "Which pair of words mean toward the midline and away from the midline?", "opts": ["Superior and inferior", "Anterior and posterior", "Medial and lateral", "Superficial and deep"], "ans": 2, "exp": "Medial and lateral"}, {"cat": "A", "q": "Name the tissue that the latissimus dorsi attaches to.", "opts": ["Epicranial aponeurosis", "Galea aponeurosis", "Thoracolumbar aponeurosis", "Both A and B"], "ans": 2, "exp": "Thoracolumbar aponeurosis"}, {"cat": "A", "q": "Name the opposite of extension?", "opts": ["Elongate", "Abduction", "Flexors", "Flexion"], "ans": 3, "exp": "Flexion"}, {"cat": "A", "q": "What connects the bone to the bone?", "opts": ["Periosteum", "Tendons", "Bones", "Ligaments"], "ans": 3, "exp": "Ligaments"}, {"cat": "B", "q": "How many bones are in the axial skeleton?", "opts": ["650", "80", "206", "126"], "ans": 1, "exp": "80"}, {"cat": "B", "q": "How many bones are in the appendicular skeleton?", "opts": ["126", "80", "206", "650"], "ans": 0, "exp": "126"}, {"cat": "B", "q": "How many bones are there in a normal body?", "opts": ["650", "206", "250", "602"], "ans": 1, "exp": "206"}, {"cat": "B", "q": "What is another name for the collar bone?", "opts": ["Scapula", "Clavicle", "Patella", "Skull"], "ans": 1, "exp": "Clavicle"}, {"cat": "B", "q": "Name the bone superior to the clavicle.", "opts": ["Humerus", "Sternum", "Femur", "Mandible"], "ans": 3, "exp": "Mandible"}, {"cat": "B", "q": "What bone is a triangular posterior bone?", "opts": ["Pelvis", "Scapula", "Clavicle", "Humerus"], "ans": 1, "exp": "Scapula"}, {"cat": "B", "q": "Name the longest bone in the upper extremity.", "opts": ["Clavicle", "Humerus", "Sternum", "Carpals"], "ans": 1, "exp": "Humerus"}, {"cat": "B", "q": "Which of the following attaches to the bicipital groove of the humerus?", "opts": ["Latissimus dorsi", "Teres major", "Serratus anterior", "Both A and B"], "ans": 3, "exp": "Both A and B"}, {"cat": "B", "q": "What bone do the rotators of the humerus attach to?", "opts": ["Humerus", "Femur", "C7-T4", "Clavicle"], "ans": 0, "exp": "Humerus"}, {"cat": "B", "q": "In anatomical position, the ulna is:", "opts": ["On the inner side of the hand", "On the outer side of the hand", "Medial to the sternum", "Superior to the clavicle"], "ans": 0, "exp": "On the inner side of the hand"}, {"cat": "B", "q": "In anatomical position, the radius is:", "opts": ["On the inside of the forearm", "On the outside of the forearm", "Distal to the wrist", "Superior to the clavicle"], "ans": 1, "exp": "On the outside of the forearm"}, {"cat": "B", "q": "Name the bones of the wrist.", "opts": ["Phalanges", "Carpals", "Tarsals", "Vertebrae"], "ans": 1, "exp": "Carpals"}, {"cat": "B", "q": "What is the bone in the leg?", "opts": ["Femur", "Scapula", "Phalanges", "Humerus"], "ans": 0, "exp": "Femur"}, {"cat": "B", "q": "Name the bone that is inferior to the patella.", "opts": ["Occiput", "Fibula", "Femur", "Humerus"], "ans": 1, "exp": "Fibula"}, {"cat": "B", "q": "What is the most distal point on the lower extremity?", "opts": ["Calcaneus", "Metacarpals", "Tibia", "Patella"], "ans": 0, "exp": "Calcaneus"}, {"cat": "B", "q": "The ischial tuberosity is the common attachment site for the:", "opts": ["Gluteals", "Erectors", "Hamstrings", "Lateral rotators of the hip"], "ans": 2, "exp": "Hamstrings"}, {"cat": "B", "q": "Which of the following attaches to the greater trochanter?", "opts": ["Subscapularis", "Teres minor", "Teres major", "Piriformis"], "ans": 3, "exp": "Piriformis"}, {"cat": "B", "q": "Name the most proximal bony landmark on the humerus.", "opts": ["Elbow", "Carpals", "Metacarpals", "Lesser tubercle"], "ans": 3, "exp": "Lesser tubercle"}, {"cat": "B", "q": "In relationship to the knee, the greater trochanter is:", "opts": ["Distal", "Proximal", "Deep to", "Flexed"], "ans": 1, "exp": "Proximal"}, {"cat": "B", "q": "The olecranon process is located on what part of the ulna?", "opts": ["Distal", "Proximal", "Medial", "Inferior"], "ans": 1, "exp": "Proximal"}, {"cat": "B", "q": "Where is the coracoid process located?", "opts": ["Posterior scapula", "Hip bone", "Behind the ear", "Anterior scapula"], "ans": 3, "exp": "Anterior scapula"}, {"cat": "B", "q": "Name the longest bone in the lower extremity.", "opts": ["Humerus", "Sartorius", "Femur", "Tibia"], "ans": 2, "exp": "Femur"}, {"cat": "B", "q": "The spine of the scapula is located where?", "opts": ["Costal side of the scapula", "At the anterior side of the scapula", "On the posterior side of the scapula", "On the thoracic vertebral column"], "ans": 2, "exp": "On the posterior side of the scapula"}, {"cat": "B", "q": "Which is not an anterior bony landmark on the upper extremity?", "opts": ["Bicipital groove of the humerus", "Clavicle", "Radial tuberosity", "Olecranon process"], "ans": 3, "exp": "Olecranon process"}, {"cat": "C", "q": "About how many muscles are there in the body?", "opts": ["206", "650", "560", "6500"], "ans": 1, "exp": "650"}, {"cat": "C", "q": "What is the fixed part of the muscle?", "opts": ["Origin", "Action", "Insertion", "Both tendons"], "ans": 0, "exp": "Origin"}, {"cat": "C", "q": "What is the most superficial back muscle?", "opts": ["Trapezius", "Rhomboids", "Levator scapula", "Erector spinae"], "ans": 0, "exp": "Trapezius"}, {"cat": "C", "q": "Name the action that best describes the upper trapezius.", "opts": ["Elevation and upward rotation of the scapula", "Depression of the scapula", "Elevation and downward rotation of the scapula", "Retraction of the shoulder"], "ans": 0, "exp": "Elevation and upward rotation of the scapula"}, {"cat": "C", "q": "What part of the trapezius does retraction?", "opts": ["Upper", "Middle", "Lower", "All of the above"], "ans": 1, "exp": "Middle"}, {"cat": "C", "q": "Name the origin of the Middle Trapezius.", "opts": ["Occiput to C-7", "T-1 to T-5", "T-6 to T-12", "Clavicle and Acromion"], "ans": 1, "exp": "T-1 to T-5"}, {"cat": "C", "q": "Name the action of the lower trapezius.", "opts": ["Elevation", "Retraction", "Protraction", "Depression"], "ans": 3, "exp": "Depression"}, {"cat": "C", "q": "Which muscle has the opposite action of the lower trapezius (depression)?", "opts": ["Erector spinae", "Levator scapulae", "Infraspinatus", "All of the above"], "ans": 1, "exp": "Levator scapulae"}, {"cat": "C", "q": "What muscle has the opposite action of the upper trapezius (upward rotation)?", "opts": ["Rhomboids", "Infraspinatus", "Teres minor", "Erectors"], "ans": 0, "exp": "Rhomboids"}, {"cat": "C", "q": "The rhomboids:", "opts": ["Retract and downwardly rotate the scapula", "Protract the shoulders", "Depress the shoulders", "Extend the spine"], "ans": 0, "exp": "Retract and downwardly rotate the scapula"}, {"cat": "C", "q": "The rhomboids are:", "opts": ["Deep to the trapezius", "Superior to the levator scapulae", "Inferior to the latissimus dorsi", "Superficial to the trapezius"], "ans": 0, "exp": "Deep to the trapezius"}, {"cat": "C", "q": "What muscle is deep to the rhomboids?", "opts": ["Trapezius", "Latissimus dorsi", "Levator scapula", "Erectors"], "ans": 3, "exp": "Erectors"}, {"cat": "C", "q": "What muscle has the opposite action as the rhomboids?", "opts": ["Levator scapula", "Serratus anterior", "Teres minor", "Gluteus medius"], "ans": 1, "exp": "Serratus anterior"}, {"cat": "C", "q": "The serratus anterior attaches to the:", "opts": ["Medial border of the scapula", "Lateral border of the scapula", "Ribs", "C-7 to T-5"], "ans": 0, "exp": "Medial border of the scapula"}, {"cat": "C", "q": "The bulk of the serratus anterior is located on the:", "opts": ["Medial border of the scapula", "Anterior to the scapula", "Superior to the levator scapula", "Inferior to the TFL"], "ans": 1, "exp": "Anterior to the scapula"}, {"cat": "C", "q": "Which of the following attaches to the scapula?", "opts": ["Teres major", "Serratus anterior", "Levator scapula", "All of the above"], "ans": 3, "exp": "All of the above"}, {"cat": "C", "q": "The superior angle of the scapula is located:", "opts": ["On the top of the scapula", "At the bottom of the scapula", "Superior to C-7", "Inferior to T-12"], "ans": 0, "exp": "On the top of the scapula"}, {"cat": "C", "q": "What muscle is inferior to the levator scapula?", "opts": ["Rhomboids", "Gluteus medius", "Piriformis", "All of the above"], "ans": 3, "exp": "All of the above"}, {"cat": "C", "q": "Name the antagonist muscle to the levator scapulae during elevation.", "opts": ["Upper trapezius", "Rhomboids", "Lower trapezius", "Erectors"], "ans": 2, "exp": "Lower trapezius"}, {"cat": "C", "q": "Which of the following muscles does not elevate the scapula?", "opts": ["Upper trapezius", "Levator scapula", "Rhomboids", "Erectors"], "ans": 3, "exp": "Erectors"}, {"cat": "C", "q": "The erectors do extension of the spine and what other action?", "opts": ["Flexion of the neck", "Rotation of the spine", "Flexion of the spine", "Lateral flexion of the spine"], "ans": 3, "exp": "Lateral flexion of the spine"}, {"cat": "C", "q": "What is the other name for the erector muscles?", "opts": ["Paraspinals", "Spinalis", "Extenders", "Walking muscles"], "ans": 0, "exp": "Paraspinals"}, {"cat": "C", "q": "Which of the following is the deepest?", "opts": ["Erectors", "Rhomboids", "Levator Scapula", "Trapezius"], "ans": 0, "exp": "Erectors"}, {"cat": "C", "q": "Which of the following is not a posterior neck muscle?", "opts": ["Splenius cervicis", "Splenius capitis", "Erectors", "Teres major"], "ans": 3, "exp": "Teres major"}, {"cat": "C", "q": "The latissimus dorsi does what action?", "opts": ["Elevation", "Depression", "Upward rotation", "Medial rotation"], "ans": 3, "exp": "Medial rotation"}, {"cat": "C", "q": "Name a sport in which the latissimus dorsi is used the most.", "opts": ["Hiking", "Biking", "Basketball", "Swimming"], "ans": 3, "exp": "Swimming"}, {"cat": "C", "q": "Name the action that best describes the latissimus dorsi and teres major.", "opts": ["Extension, adduction, medial rotation", "Medial rotation, extension and hip flexion", "Flexion, lateral rotation", "Retraction, upward rotation"], "ans": 0, "exp": "Extension, adduction, medial rotation"}, {"cat": "C", "q": "Where would you find the teres major?", "opts": ["Medial to the scapula", "Superior to the scapula", "Lateral to the scapula", "Deep to the trapezius"], "ans": 2, "exp": "Lateral to the scapula"}, {"cat": "C", "q": "The teres major inserts at the:", "opts": ["Bicipital groove", "Inferior angle", "12th rib", "Scapula"], "ans": 0, "exp": "Bicipital groove"}, {"cat": "C", "q": "Name the origin that best describes the teres major.", "opts": ["Vertebral border of the scapula", "Lateral border of the scapula", "Medial border of the scapula", "Both A and B"], "ans": 1, "exp": "Lateral border of the scapula"}, {"cat": "C", "q": "What muscle has the opposite action of the teres major?", "opts": ["Erectors", "Infraspinatus", "Rhomboids", "Supraspinatus"], "ans": 1, "exp": "Infraspinatus"}, {"cat": "C", "q": "Which of the following is a rotator cuff muscle?", "opts": ["Teres minor", "Infraspinatus", "Supraspinatus", "All of the above"], "ans": 3, "exp": "All of the above"}, {"cat": "C", "q": "Where do the rotator cuff muscles attach?", "opts": ["Greater trochanter", "Lesser trochanter", "Greater tubercle", "Spine of the scapula"], "ans": 2, "exp": "Greater tubercle"}, {"cat": "C", "q": "Which rotator cuff muscle inserts at the greater tubercle?", "opts": ["Supraspinatus", "Infraspinatus", "Teres minor", "All of the above"], "ans": 3, "exp": "All of the above"}, {"cat": "C", "q": "Name the insertion of the subscapularis.", "opts": ["Lesser tubercle of the humerus", "Greater trochanter of the femur", "Lateral border of the scapula", "Greater tubercle of the humerus"], "ans": 0, "exp": "Lesser tubercle of the humerus"}, {"cat": "C", "q": "Name the action of the subscapularis.", "opts": ["Medial rotation of the humerus", "Lateral rotation of the humerus", "Abduction, first 5 degrees", "Elevation"], "ans": 0, "exp": "Medial rotation of the humerus"}, {"cat": "C", "q": "Which of the following does not do medial rotation of the humerus?", "opts": ["Teres major", "Latissimus dorsi", "Subscapularis", "Teres minor"], "ans": 3, "exp": "Teres minor"}, {"cat": "C", "q": "What muscle has to stretch during medial rotation of the humerus?", "opts": ["Subscapularis", "Infraspinatus", "Teres minor", "Both B and C"], "ans": 3, "exp": "Both B and C"}, {"cat": "C", "q": "The supraspinatus originates:", "opts": ["On the superior part of the scapula", "Along the vertebral border", "Along the lateral border", "On the inferior surface of the scapula"], "ans": 0, "exp": "On the superior part of the scapula"}, {"cat": "C", "q": "Name the action that best describes the teres minor.", "opts": ["Flexion, medial rotation", "Extension, adduction, medial rotation", "Extension, lateral rotation", "Depression of the scapula"], "ans": 2, "exp": "Extension, lateral rotation"}, {"cat": "C", "q": "What actions do the teres minor and infraspinatus have in common?", "opts": ["Medial rotation and flexion", "Lateral rotation and extension", "Destabilization of the humerus", "Abduction"], "ans": 1, "exp": "Lateral rotation and extension"}, {"cat": "C", "q": "What muscle is a synergist to the teres minor (extension of the humerus)?", "opts": ["Latissimus dorsi", "Teres major", "Infraspinatus", "All of the above"], "ans": 1, "exp": "Teres major"}, {"cat": "C", "q": "Which muscle does lateral rotation of the humerus?", "opts": ["Infraspinatus", "Subscapularis", "Teres major", "Gluteus minimus"], "ans": 0, "exp": "Infraspinatus"}, {"cat": "C", "q": "Which muscle has the opposite action as the infraspinatus?", "opts": ["Teres minor", "Subscapularis", "Supraspinatus", "Both A and B"], "ans": 1, "exp": "Subscapularis"}, {"cat": "C", "q": "Which of the following acts as a synergist (any action)?", "opts": ["Upper trapezius - lower trapezius", "Teres minor - infraspinatus", "Piriformis - gluteus maximus", "All of the above"], "ans": 1, "exp": "Teres minor - infraspinatus"}, {"cat": "C", "q": "Which muscles have the same action as the middle trapezius?", "opts": ["Pectoralis minor", "Rhomboids", "Lower trapezius", "Subscapularis"], "ans": 1, "exp": "Rhomboids"}, {"cat": "C", "q": "Name the action that the masseter and temporalis have in common.", "opts": ["Protraction", "Retraction", "Closes the jaw", "Opens the jaw"], "ans": 2, "exp": "Closes the jaw"}, {"cat": "C", "q": "Name the muscle that does extension and rotation to the same side.", "opts": ["SCM", "Scalenes", "Splenius capitis", "Soleus"], "ans": 2, "exp": "Splenius capitis"}, {"cat": "C", "q": "The SCM and scalenes share what action?", "opts": ["Flexion of the neck", "Extension of the neck", "Rotation of the head to the same side", "All of the above"], "ans": 0, "exp": "Flexion of the neck"}, {"cat": "C", "q": "Name the largest lower back muscle.", "opts": ["Trapezius", "Erectors", "Latissimus dorsi", "Gluteus maximus"], "ans": 2, "exp": "Latissimus dorsi"}, {"cat": "C", "q": "Which rotator cuff muscle does external rotation?", "opts": ["Infraspinatus", "Teres minor", "Subscapularis", "Both A and B"], "ans": 3, "exp": "Both A and B"}, {"cat": "C", "q": "Name the muscle that has the opposite action as the left SCM.", "opts": ["Left splenius capitis", "Right SCM", "Right scalenes", "All of the above"], "ans": 3, "exp": "All of the above"}, {"cat": "C", "q": "What is the common action of the rotator cuff muscles?", "opts": ["Internal rotation", "External rotation", "Stabilize the head of the femur", "Stabilize the head of the humerus"], "ans": 3, "exp": "Stabilize the head of the humerus"}, {"cat": "C", "q": "Where does the temporalis insert?", "opts": ["Coranoid process", "Mastoid process", "Coracoid process", "Base of the skull"], "ans": 0, "exp": "Coranoid process"}, {"cat": "C", "q": "Which muscle has two heads?", "opts": ["Gastrocnemius", "Biceps femoris", "Both A and B", "Neither A nor B"], "ans": 2, "exp": "Both A and B"}, {"cat": "C", "q": "Name the synergist muscle to the scalenes during lateral flexion.", "opts": ["Splenius capitis", "Erectors", "SCM", "All of the above"], "ans": 3, "exp": "All of the above"}, {"cat": "C", "q": "Name the action of the serratus anterior.", "opts": ["Protraction", "Retraction", "Elevation", "Depression"], "ans": 0, "exp": "Protraction"}, {"cat": "C", "q": "In relation to the SCM, the scalenes:", "opts": ["Are posterior", "Are anterior", "Attach superior to", "Are antagonists during neck extension"], "ans": 0, "exp": "Are posterior"}, {"cat": "C", "q": "The common attachment of the SCM and the splenius capitis is the:", "opts": ["Mastoid process", "Coranoid process", "Coracoid process", "First 6 ribs"], "ans": 0, "exp": "Mastoid process"}, {"cat": "C", "q": "Name the action of the supraspinatus.", "opts": ["Adduction of the first 5 degrees", "Abduction of the humerus", "Lateral rotation", "Abduction of the humerus first 5 degrees"], "ans": 3, "exp": "Abduction of the humerus first 5 degrees"}, {"cat": "C", "q": "The pectoralis minor attaches to the?", "opts": ["Mastoid process", "Coranoid process", "Coracoid process", "First 6 ribs"], "ans": 2, "exp": "Coracoid process"}, {"cat": "C", "q": "Name the muscle that rotates the head to the same side.", "opts": ["SCM", "Splenius capitis", "Levator scapulae", "Rhomboids"], "ans": 1, "exp": "Splenius capitis"}, {"cat": "C", "q": "What action does the upper and lower trapezius have in common?", "opts": ["Elevation", "Depression", "Upward rotation", "Downward rotation"], "ans": 2, "exp": "Upward rotation"}, {"cat": "C", "q": "What action best describes the erectors?", "opts": ["Lateral extension", "Flexion of the spine", "Extension of the spine", "Lateral rotation"], "ans": 2, "exp": "Extension of the spine"}, {"cat": "C", "q": "Which muscle is deep to the latissimus dorsi?", "opts": ["Trapezius", "Erectors", "Levator scapulae", "Gluteus maximus"], "ans": 1, "exp": "Erectors"}, {"cat": "C", "q": "Where does the pectoralis major insert?", "opts": ["Medial lip of the bicipital groove", "Lesser tubercle", "3rd, 4th, and 5th rib", "Lateral lip of the bicipital groove"], "ans": 3, "exp": "Lateral lip of the bicipital groove"}, {"cat": "C", "q": "Name the action of the rhomboids.", "opts": ["Protraction of the scapula", "Retraction", "Depression", "Retraction of the jaw"], "ans": 1, "exp": "Retraction"}, {"cat": "C", "q": "Lying supine, name the most anterior neck muscle.", "opts": ["SCM", "Scalenes", "Trapezius", "Erectors"], "ans": 0, "exp": "SCM"}, {"cat": "C", "q": "Name the action that best describes the masseter.", "opts": ["Retraction and closes the jaw", "Protraction of the scapula and closes the jaw", "Closes the jaw and protraction of the jaw", "Mastication and retraction of the jaw"], "ans": 2, "exp": "Closes the jaw and protraction of the jaw"}, {"cat": "C", "q": "Name the action of the middle deltoid.", "opts": ["Extension", "Flexion", "Adduction", "Abduction"], "ans": 3, "exp": "Abduction"}, {"cat": "C", "q": "What muscle does extension, adduction and medial rotation?", "opts": ["Latissimus dorsi", "Gluteus medius", "Gluteus minimus", "Both B and C"], "ans": 0, "exp": "Latissimus dorsi"}, {"cat": "C", "q": "Name the synergist to latissimus dorsi during medial rotation of the humerus.", "opts": ["Teres major", "Serratus anterior", "Frontalis", "Pectoralis minor"], "ans": 0, "exp": "Teres major"}, {"cat": "C", "q": "The biceps brachii muscle flexes the elbow and does what else?", "opts": ["Extends the shoulder", "Flexes the knee", "Extends the hip", "Supinates"], "ans": 3, "exp": "Supinates"}, {"cat": "C", "q": "Which muscle attaches to the sternum and the clavicle?", "opts": ["Pectoralis minor", "SCM", "Upper trapezius", "Splenius capitis"], "ans": 1, "exp": "SCM"}, {"cat": "C", "q": "Which of the following is not a flexor?", "opts": ["SCM", "Biceps brachii", "TFL", "Teres major"], "ans": 3, "exp": "Teres major"}, {"cat": "C", "q": "Name the muscle that does retraction and closes the jaw.", "opts": ["Frontalis", "Masseter", "Temporalis", "SCM"], "ans": 2, "exp": "Temporalis"}, {"cat": "C", "q": "Name the antagonist muscle to the triceps during extension of the humerus.", "opts": ["Biceps femoris", "Posterior deltoid", "Pectoralis minor", "Biceps brachii"], "ans": 3, "exp": "Biceps brachii"}, {"cat": "C", "q": "Name the antagonist muscle to the pectoralis major during flexion of the humerus.", "opts": ["Teres major", "Posterior deltoid", "Subscapularis", "Both A and B"], "ans": 3, "exp": "Both A and B"}, {"cat": "C", "q": "Name the action that best describes the pectoralis major.", "opts": ["Protraction and depression", "Adduction and medial rotation", "Abduction and lateral rotation", "Extension and upward rotation"], "ans": 1, "exp": "Adduction and medial rotation"}, {"cat": "C", "q": "Name the muscle that does protraction of the scapula.", "opts": ["Pectoralis minor", "Protractus scapulus", "Serratus anterior", "Both A and C"], "ans": 3, "exp": "Both A and C"}, {"cat": "C", "q": "How many heads does the triceps muscle have?", "opts": ["3", "2", "4", "1"], "ans": 0, "exp": "3"}, {"cat": "C", "q": "The deltoid's origin is the same as another muscle's insertion. Which muscle?", "opts": ["Rhomboids", "Biceps brachii", "Trapezius", "Splenius capitis"], "ans": 2, "exp": "Trapezius"}, {"cat": "C", "q": "The biceps brachii does supination and what other action?", "opts": ["Flexion of the knee", "Flexion of the elbow", "Extension of the humerus", "Pronation"], "ans": 1, "exp": "Flexion of the elbow"}, {"cat": "C", "q": "What muscle is not an extensor?", "opts": ["Brachioradialis", "Teres major", "Extensor carpi radialis longus", "Extensor digitorum"], "ans": 1, "exp": "Teres major"}, {"cat": "C", "q": "What is the common origin for the forearm flexors?", "opts": ["Medial epicondyle", "Olecranon process", "Lateral epicondyle", "Bicipital groove"], "ans": 0, "exp": "Medial epicondyle"}, {"cat": "C", "q": "For its size, which is the strongest muscle in the body?", "opts": ["Gluteus maximus", "The tongue", "Masseter", "Latissimus dorsi"], "ans": 2, "exp": "Masseter"}, {"cat": "C", "q": "Name the three heads of the triceps muscle.", "opts": ["Anterior, medial, lateral", "Posterior, superior, deep", "Short, long, deep", "Long, medial, lateral"], "ans": 3, "exp": "Long, medial, lateral"}, {"cat": "C", "q": "Which muscle is the most anterior neck muscle?", "opts": ["Anterior scalenes", "Splenius capitis", "SCM", "Splenius cervicis"], "ans": 2, "exp": "SCM"}, {"cat": "C", "q": "What muscle flexes the elbow?", "opts": ["Brachioradialis", "Biceps brachii", "Brachialis", "All of the above"], "ans": 3, "exp": "All of the above"}, {"cat": "C", "q": "The rhomboids perform what action?", "opts": ["Protraction", "Upper rotation", "Retraction", "Depression"], "ans": 2, "exp": "Retraction"}, {"cat": "C", "q": "Which abdominal muscle rotates the trunk to the opposite side?", "opts": ["External oblique", "Rectus abdominis", "Transverse abdominis", "Internal oblique"], "ans": 0, "exp": "External oblique"}, {"cat": "C", "q": "Which of the following bilaterally flexes the neck?", "opts": ["SCM", "Splenius capitis", "Scalenes", "Both A and C"], "ans": 3, "exp": "Both A and C"}, {"cat": "C", "q": "Which muscle does flexion of the elbow from the neutral position?", "opts": ["Triceps brachii", "Biceps brachii", "Anterior deltoid", "Brachioradialis"], "ans": 3, "exp": "Brachioradialis"}, {"cat": "C", "q": "Name the insertion of all of the abdominal muscles.", "opts": ["Linea alba", "Linea aspera", "Thoracolumbar aponeurosis", "Pubic bone"], "ans": 0, "exp": "Linea alba"}, {"cat": "C", "q": "What muscles have the opposite action as the rectus abdominis?", "opts": ["Obliques", "Splenius capitis", "Erector spinae", "Rhomboids"], "ans": 2, "exp": "Erector spinae"}, {"cat": "C", "q": "Which is the deepest of the abdominal muscles?", "opts": ["Rectus abdominis", "Internal oblique", "Transverse abdominis", "External oblique"], "ans": 2, "exp": "Transverse abdominis"}, {"cat": "D", "q": "The gluteus maximus does what action?", "opts": ["Extension and medial rotation", "Hip flexion", "Forceful extension and lateral rotation", "Lateral rotation and abduction"], "ans": 2, "exp": "Forceful extension and lateral rotation"}, {"cat": "D", "q": "Which muscle is most superficial?", "opts": ["Gluteus maximus", "Piriformis", "Gluteus medius", "Rhomboids"], "ans": 0, "exp": "Gluteus maximus"}, {"cat": "D", "q": "Where does the gluteus medius insert?", "opts": ["Iliotibial band", "Condyle of the tibia", "Greater trochanter", "Anterior sacrum"], "ans": 2, "exp": "Greater trochanter"}, {"cat": "D", "q": "Which muscle is deep to the gluteus medius?", "opts": ["Gluteus minimus", "Gluteus deepus", "TFL", "Piriformis"], "ans": 0, "exp": "Gluteus minimus"}, {"cat": "D", "q": "What action best describes the gluteus minimus?", "opts": ["Extension of the hip", "Adduction of the hip", "Stabilizes the knee", "Knee extension"], "ans": 2, "exp": "Stabilizes the knee"}, {"cat": "D", "q": "Which muscle is the deepest?", "opts": ["Gluteus maximus", "Gluteus medius", "Gluteus minimus", "TFL"], "ans": 2, "exp": "Gluteus minimus"}, {"cat": "D", "q": "What is the most lateral hip muscle?", "opts": ["Piriformis", "Gluteus minimus", "Supraspinatus", "Tensor fascia latae"], "ans": 3, "exp": "Tensor fascia latae"}, {"cat": "D", "q": "What action best describes the piriformis?", "opts": ["External rotation of the hip", "Medial rotation of the hip", "Lateral rotation of the humerus", "Abduction of the hip"], "ans": 0, "exp": "External rotation of the hip"}, {"cat": "D", "q": "Name the prime mover during lateral rotation of the femur.", "opts": ["Gluteus medius", "TFL", "Biceps", "Piriformis"], "ans": 3, "exp": "Piriformis"}, {"cat": "D", "q": "Name the action opposite of the piriformis' action.", "opts": ["Medial rotation of the humerus", "Medial rotation of the femur", "Lateral rotation of the femur", "Hip extension"], "ans": 1, "exp": "Medial rotation of the femur"}, {"cat": "D", "q": "What muscle has the same action as the piriformis?", "opts": ["Gluteus maximus", "Gluteus medius", "Gluteus minimus", "Both B and C"], "ans": 0, "exp": "Gluteus maximus"}, {"cat": "D", "q": "Name the muscle deep to the piriformis.", "opts": ["Gluteus medius", "Gluteus minimus", "TFL", "None of the above"], "ans": 3, "exp": "None of the above"}, {"cat": "D", "q": "What muscles do abduction of the femur?", "opts": ["Gluteus medius, TFL, Gluteus minimus", "TFL, Gluteus minimus, Piriformis", "Supraspinatus, Deltoids", "Upper trapezius, Lower trapezius"], "ans": 0, "exp": "Gluteus medius, TFL, Gluteus minimus"}, {"cat": "D", "q": "Name the muscle that has the opposite action as the TFL (abduction).", "opts": ["Gluteus medius", "Gluteus maximus", "Adductor magnus", "Teres major"], "ans": 2, "exp": "Adductor magnus"}, {"cat": "D", "q": "The adductor magnus has what action?", "opts": ["Adduction of the humerus", "Abduction of the femur", "Adduction of the femur", "Lateral rotation of the humerus"], "ans": 2, "exp": "Adduction of the femur"}, {"cat": "D", "q": "Which of the following flexes the knee and extends the hip?", "opts": ["Biceps femoris", "Semimembranosus", "Semitendinosus", "All of the above"], "ans": 3, "exp": "All of the above"}, {"cat": "D", "q": "What action best describes the biceps femoris?", "opts": ["Knee flexion and hip flexion", "Hip extension and knee extension", "Knee flexion and hip extension", "Knee flexion and lateral rotation of the humerus"], "ans": 2, "exp": "Knee flexion and hip extension"}, {"cat": "D", "q": "Which hamstring muscle attaches to the outside of the knee?", "opts": ["Bicep femoris", "Semi Insidekneeis", "Semitendinosus", "Both B and C"], "ans": 0, "exp": "Bicep femoris"}, {"cat": "D", "q": "The short head of the biceps femoris originates at the:", "opts": ["Greater trochanter", "Pubic bone", "Linea aspera", "Patella"], "ans": 2, "exp": "Linea aspera"}, {"cat": "D", "q": "Which hip muscle does extension of the hip?", "opts": ["Biceps femoris", "Gluteus medius", "Semimembranosus", "All of the above"], "ans": 0, "exp": "Biceps femoris"}, {"cat": "D", "q": "The semitendinosus:", "opts": ["Is medial to the biceps femoris", "Attaches to the inside of the knee", "Attaches to the ischial tuberosity", "All of the above"], "ans": 3, "exp": "All of the above"}, {"cat": "D", "q": "Name the action that describes the semitendinosus.", "opts": ["Medial rotation of the humerus", "Lateral rotation of the femur", "Medial rotation of the femur", "Abduction"], "ans": 2, "exp": "Medial rotation of the femur"}, {"cat": "D", "q": "Name the antagonist muscle to the semitendinosus (extension of the hip).", "opts": ["Gluteus minimus", "Gluteus medius", "Erectors", "TFL"], "ans": 3, "exp": "TFL"}, {"cat": "D", "q": "Which of the following muscles attach to the Achilles tendon?", "opts": ["Soleus", "Gastrocnemius", "Plantaris", "All of the above"], "ans": 3, "exp": "All of the above"}, {"cat": "D", "q": "Name the synergist muscle to the soleus during plantarflexion.", "opts": ["Hamstrings", "Adductor magnus", "Peroneus longus", "Achilles tendon"], "ans": 2, "exp": "Peroneus longus"}, {"cat": "D", "q": "Which of the following does not flex the knee?", "opts": ["Semimembranosus", "Semitendinosus", "Gastrocnemius", "Soleus"], "ans": 3, "exp": "Soleus"}, {"cat": "D", "q": "Name the principal muscle used by a ballerina when standing on her toes.", "opts": ["TFL", "Piriformis", "Gastrocnemius", "Adductor magnus"], "ans": 2, "exp": "Gastrocnemius"}, {"cat": "D", "q": "Name the muscle most superior to the lateral epicondyle of the femur.", "opts": ["Soleus", "Gastrocnemius", "Piriformis", "Erectors"], "ans": 3, "exp": "Erectors"}, {"cat": "D", "q": "An inversion ankle sprain would likely overstretch the tendons of what muscle group?", "opts": ["Femoral flexors", "Peroneals", "Erectors", "Plantarflexors"], "ans": 1, "exp": "Peroneals"}, {"cat": "D", "q": "Where does the soleus insert?", "opts": ["Metatarsals", "Achilles tibialis", "Epicondyle of the femur", "Calcaneus"], "ans": 3, "exp": "Calcaneus"}, {"cat": "D", "q": "Name the action of the deep lateral rotators of the femur.", "opts": ["Lateral rotation of the humerus", "Medial rotation of the femur", "External rotation of the femur", "External rotation of the humerus"], "ans": 2, "exp": "External rotation of the femur"}, {"cat": "D", "q": "What muscle flexes the knee and extends the humerus?", "opts": ["Hamstrings", "Gastrocnemius", "Gluteus medius", "None of the above"], "ans": 3, "exp": "None of the above"}, {"cat": "D", "q": "Name the abductor of the hip.", "opts": ["TFL", "Piriformis", "Adductor magnus", "Both A and C"], "ans": 0, "exp": "TFL"}, {"cat": "D", "q": "Name the action that the gastrocnemius and soleus have in common.", "opts": ["Flexion of the knee", "Plantarextension of the foot", "Plantarflexion of the foot", "Eversion"], "ans": 2, "exp": "Plantarflexion of the foot"}, {"cat": "D", "q": "Name the common insertion of the plantarflexors of the foot.", "opts": ["Medial and lateral epicondyle of the femur", "Calcaneus", "Achilles tuberosity", "Linea aspera"], "ans": 1, "exp": "Calcaneus"}, {"cat": "D", "q": "Which muscle does abduction, extension, and medial rotation?", "opts": ["Teres major", "Teres minor", "Gluteus medius", "Piriformis"], "ans": 2, "exp": "Gluteus medius"}, {"cat": "D", "q": "Which muscle plantarflexes the foot with the knee bent?", "opts": ["Gastrocnemius and soleus", "Gastrocnemius", "Soleus", "Hamstrings"], "ans": 2, "exp": "Soleus"}, {"cat": "D", "q": "Which attachment site best describes the gastrocnemius?", "opts": ["Medial and lateral epicondyle of the humerus", "First metatarsal", "Head of the tibia", "Calcaneus via the Achilles tendon"], "ans": 3, "exp": "Calcaneus via the Achilles tendon"}, {"cat": "D", "q": "Which of the following does not do medial rotation?", "opts": ["Gluteus medius", "Subscapularis", "Teres major", "Piriformis"], "ans": 3, "exp": "Piriformis"}, {"cat": "D", "q": "Which of the following attaches closest to the midline?", "opts": ["Gluteus maximus", "Gluteus medius", "TFL", "Gluteus minimus"], "ans": 0, "exp": "Gluteus maximus"}, {"cat": "D", "q": "Name the muscle involved in knee flexion.", "opts": ["TFL", "Biceps femoris", "Soleus", "SCM"], "ans": 1, "exp": "Biceps femoris"}, {"cat": "D", "q": "If a client cannot medially rotate their femur, what muscle is tight?", "opts": ["Gluteus medius", "Gluteus minimus", "Piriformis", "Both A and B"], "ans": 2, "exp": "Piriformis"}, {"cat": "D", "q": "Name the common attachment site for the hamstrings.", "opts": ["Linea aspera", "Greater trochanter", "Ischial tuberosity", "Medial and lateral epicondyle of the femur"], "ans": 2, "exp": "Ischial tuberosity"}, {"cat": "D", "q": "Name the action of the peroneus longus.", "opts": ["Dorsiflexion", "Pronation", "Eversion", "Inversion"], "ans": 2, "exp": "Eversion"}, {"cat": "D", "q": "The Achilles tendon attaches to the:", "opts": ["Cuneiform", "Calcaneus", "Condyles of the femur", "Linea aspera"], "ans": 1, "exp": "Calcaneus"}, {"cat": "D", "q": "Name the deepest of the plantarflexors.", "opts": ["Gastrocnemius", "Plantaris", "Soleus", "Peroneus longus"], "ans": 2, "exp": "Soleus"}, {"cat": "D", "q": "Name the action opposite to the piriformis.", "opts": ["Internal rotation", "Medial rotation", "Adduction", "Both A and B"], "ans": 3, "exp": "Both A and B"}, {"cat": "D", "q": "Which muscle is not a lateral rotator of the hip?", "opts": ["Gluteus medius", "Gluteus minimus", "Piriformis", "Both A and B"], "ans": 3, "exp": "Both A and B"}, {"cat": "D", "q": "What muscle has the same opposite action as the piriformis?", "opts": ["Gluteus maximus", "Gluteus medius", "Gluteus minimus", "Both B and C"], "ans": 3, "exp": "Both B and C"}, {"cat": "D", "q": "What muscle resembles a flat fish?", "opts": ["Gastrocnemius", "Quadratus lumborum", "Soleus", "Adductor magnus"], "ans": 2, "exp": "Soleus"}, {"cat": "E", "q": "Name the person that is credited for Swedish massage?", "opts": ["Ling", "Hippocrates", "Travell", "Ms. Harris"], "ans": 0, "exp": "Ling"}, {"cat": "E", "q": "How many strokes are used in Swedish massage?", "opts": ["4", "7", "8", "206"], "ans": 0, "exp": "4"}, {"cat": "E", "q": "What is a rule for Swedish massage?", "opts": ["Get in and fix it", "General to specific, back to general", "Specific to general, back to specific", "Deep to light, back to deep"], "ans": 1, "exp": "General to specific, back to general"}, {"cat": "E", "q": "A general full body massage usually takes how long?", "opts": ["45-60 minutes", "75-95 minutes", "30-45 minutes", "20-30 minutes"], "ans": 0, "exp": "45-60 minutes"}, {"cat": "E", "q": "If this is your client's initial visit, what is the most important thing to do first?", "opts": ["Have your client fill out a health history form", "Do passive stretching", "Do gliding strokes", "Help your client get undressed"], "ans": 0, "exp": "Have your client fill out a health history form"}, {"cat": "E", "q": "Which of the following would be most appropriate to begin a massage:", "opts": ["Light gliding", "Deep friction", "Limb shaking", "Percussion"], "ans": 0, "exp": "Light gliding"}, {"cat": "E", "q": "Which stroke spreads the lubrication?", "opts": ["Gliding", "Kneading", "Friction", "Both A and B"], "ans": 0, "exp": "Gliding"}, {"cat": "E", "q": "Name the American term for effleurage.", "opts": ["Petrisagge", "Friction", "Gliding", "Vibration"], "ans": 2, "exp": "Gliding"}, {"cat": "E", "q": "Effleurage strokes are utilized for the purpose of:", "opts": ["Reducing adhesions and myofascial therapy", "Stimulating circulation and warming tissues", "Warming tissue and lengthening tendons", "Treatment of trigger points and lengthening ligaments"], "ans": 1, "exp": "Stimulating circulation and warming tissues"}, {"cat": "E", "q": "What gliding strokes can be done on the back?", "opts": ["2 hands", "1 hand", "Fingers", "All of the above"], "ans": 3, "exp": "All of the above"}, {"cat": "E", "q": "All strokes except light gliding go in what direction on the extremities?", "opts": ["Away from the heart", "Distal", "Towards the heart", "Anterior to posterior"], "ans": 2, "exp": "Towards the heart"}, {"cat": "E", "q": "Kneading strokes are also known as:", "opts": ["Petrissage", "Tapotement", "Effleurage", "Swedish"], "ans": 0, "exp": "Petrissage"}, {"cat": "E", "q": "One can do petrissage strokes with:", "opts": ["2 hands", "One hand", "Thumbs and fingers", "All of the above"], "ans": 3, "exp": "All of the above"}, {"cat": "E", "q": "\"Twisty fists\" is a type of compression. Compression is also known as?", "opts": ["Gliding", "Kneading", "Stretching", "Friction"], "ans": 1, "exp": "Kneading"}, {"cat": "E", "q": "The purpose of friction strokes is:", "opts": ["To remove waste products", "To spread lubrication", "To stimulate the client", "To break down scar tissue"], "ans": 3, "exp": "To break down scar tissue"}, {"cat": "E", "q": "Name the type of friction stroke that goes against the muscle fibers.", "opts": ["Cross fiber", "Longitudinal", "Static", "All of the above"], "ans": 0, "exp": "Cross fiber"}, {"cat": "E", "q": "What is the purpose of vibration strokes?", "opts": ["To break down scar tissue", "To spread lubrication", "To remove waste products", "To stimulate the client"], "ans": 3, "exp": "To stimulate the client"}, {"cat": "E", "q": "Jostling is also known as?", "opts": ["Gliding", "Vibration", "Friction", "Kneading"], "ans": 1, "exp": "Vibration"}, {"cat": "E", "q": "Name a percussion stroke.", "opts": ["Cupping", "Hacking", "Pincement", "All of the above"], "ans": 3, "exp": "All of the above"}, {"cat": "E", "q": "Tapping, slapping, and cupping are examples of?", "opts": ["Kneading", "Gliding", "Percussion", "Vibration"], "ans": 2, "exp": "Percussion"}, {"cat": "E", "q": "Percussion is best performed on the:", "opts": ["Back, hips and thighs", "Gluteals, thighs, and calves", "Hips, back and thighs", "All of the above"], "ans": 3, "exp": "All of the above"}, {"cat": "E", "q": "Where is it acceptable to do heavy percussion?", "opts": ["Upper back", "Lower back", "Abdomen", "On the spine"], "ans": 0, "exp": "Upper back"}, {"cat": "E", "q": "Vibration and percussion are mostly used during:", "opts": ["Sports massage", "Relaxation massage", "Myofascial massage", "Acupressure"], "ans": 0, "exp": "Sports massage"}, {"cat": "E", "q": "What is not a benefit of massage?", "opts": ["Increased range of motion", "Increased circulation", "Relaxation", "Reduces fat tissue"], "ans": 3, "exp": "Reduces fat tissue"}, {"cat": "E", "q": "Which of the following is an endangerment site?", "opts": ["Arm", "Foot", "Back of knee", "Abdomen"], "ans": 2, "exp": "Back of knee"}, {"cat": "E", "q": "What stroke could you do on someone with varicose veins?", "opts": ["Percussion", "Deep gliding", "Static friction", "Light gliding"], "ans": 3, "exp": "Light gliding"}, {"cat": "E", "q": "A herniated disc is (conservatively speaking):", "opts": ["Indicated for all massage", "Treated with joint mobilization", "Contraindicated", "Indicated if you're insured"], "ans": 2, "exp": "Contraindicated"}, {"cat": "E", "q": "Which of the following is contraindicated?", "opts": ["Extreme hypertension", "Uncontrolled high blood pressure", "A client who is drunk", "All of the above"], "ans": 3, "exp": "All of the above"}, {"cat": "E", "q": "Which of the following is not contraindicated?", "opts": ["Uncontrolled high blood pressure", "Normal pregnancy, 2nd trimester", "Poison ivy", "Someone with a high fever"], "ans": 1, "exp": "Normal pregnancy, 2nd trimester"}, {"cat": "E", "q": "On which of the following individuals would you perform a massage?", "opts": ["Someone with a headache", "Someone with stress", "Someone with AIDS", "All of the above"], "ans": 3, "exp": "All of the above"}, {"cat": "E", "q": "Name the term used to describe massage to the entire body (professionally speaking).", "opts": ["Competent massage", "Local massage", "Sensual massage", "General massage"], "ans": 3, "exp": "General massage"}, {"cat": "E", "q": "If your client complains of fever, chills, and difficulty breathing, you should:", "opts": ["Do the massage- it will help", "Give the client some water and a blanket", "Do not do the massage, and refer to a chiropractor", "Do not do the massage, and refer to a doctor"], "ans": 3, "exp": "Do not do the massage, and refer to a doctor"}, {"cat": "E", "q": "Which stroke moves across the skin?", "opts": ["Friction", "Gliding", "Percussion", "Cross fiber"], "ans": 1, "exp": "Gliding"}, {"cat": "E", "q": "What is the purpose of stretching?", "opts": ["To elongate the muscle", "To spread the lubrication", "To break down scar tissue", "All of the above"], "ans": 0, "exp": "To elongate the muscle"}, {"cat": "E", "q": "Which of the following is contraindicated?", "opts": ["Fibromyalgia", "Stress", "Controlled high blood pressure", "Uncontrolled diabetes"], "ans": 3, "exp": "Uncontrolled diabetes"}, {"cat": "E", "q": "Name the stretch in which the client does not assist the therapist.", "opts": ["Passive", "Resisted", "PNF", "Reciprocal inhibition"], "ans": 0, "exp": "Passive"}, {"cat": "E", "q": "Massage is always indicated for a charley horse.", "opts": ["True", "False", "Only when a contusion is present", "You should never massage a spasm"], "ans": 1, "exp": "False"}, {"cat": "E", "q": "If your client requests something inappropriate, what should you do?", "opts": ["Ask them to repeat the question ONE MORE TIME while giving your client an indian burn", "Charge them double and fulfill their request", "Call 911 for help", "Refuse to honor the request and give them a warning"], "ans": 3, "exp": "Refuse to honor the request and give them a warning"}, {"cat": "E", "q": "Where is it not okay to do heavy percussion?", "opts": ["Upper back", "Lower back", "Gluteus maximus", "Middle thigh"], "ans": 1, "exp": "Lower back"}];
+
+let activeQuiz = [];
+let userAnswers = {};
+let isGraded = false;
+let showMissedOnly = false;
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function toggleCustomLen() {
+  const val = document.getElementById("lenSelect").value;
+  document.getElementById("customLenWrap").style.display = val === "CUSTOM" ? "block" : "none";
+}
+
+function startNewQuiz(customSubset = null) {
+  isGraded = false;
+  showMissedOnly = false;
+  userAnswers = {};
+  document.getElementById("resultsBanner").classList.remove("visible");
+  document.getElementById("missedOnlyBtn").style.display = "none";
+  document.getElementById("missedOnlyBtn").textContent = "Show Missed Only";
+
+  const cat = document.getElementById("catSelect").value;
+  const lenVal = document.getElementById("lenSelect").value;
+  const shuffleQ = document.getElementById("shuffleQ").checked;
+  const shuffleOpts = document.getElementById("shuffleOpts").checked;
+
+  let pool = customSubset ? [...customSubset] : QUESTION_BANK.filter(item => cat === "ALL" || item.cat === cat);
+  if (shuffleQ && !customSubset) {
+    pool = shuffleArray(pool);
+  }
+
+  if (!customSubset && lenVal !== "ALL") {
+    const count = lenVal === "CUSTOM"
+      ? Math.max(1, parseInt(document.getElementById("customLenInput").value || "25", 10))
+      : parseInt(lenVal, 10);
+    pool = pool.slice(0, count);
+  }
+
+  activeQuiz = pool.map((item, idx) => {
+    let indexedOpts = item.opts.map((text, oIdx) => ({ text, isCorrect: oIdx === item.ans }));
+    if (shuffleOpts) {
+      indexedOpts = shuffleArray(indexedOpts);
+    }
+    return {
+      uid: idx,
+      cat: item.cat,
+      q: item.q,
+      exp: item.exp,
+      opts: indexedOpts
+    };
+  });
+
+  renderQuiz();
+  updateProgress();
+}
+
+function renderQuiz() {
+  const container = document.getElementById("quizContainer");
+  container.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+  const instant = document.getElementById("instantMode").checked;
+
+  activeQuiz.forEach((item, idx) => {
+    const chosen = userAnswers[idx];
+    const correctIdx = item.opts.findIndex(o => o.isCorrect);
+    const showFeedback = isGraded || (instant && chosen !== undefined);
+    const isCorrect = chosen === correctIdx;
+
+    if (isGraded && showMissedOnly && isCorrect) return;
+
+    const card = document.createElement("div");
+    card.className = "question-card" + (showFeedback ? (isCorrect ? " graded-correct" : " graded-wrong") : "");
+
+    let optsHtml = "";
+    item.opts.forEach((opt, oIdx) => {
+      let cls = "option-item";
+      if (chosen === oIdx) cls += " selected";
+      if (showFeedback) {
+        if (opt.isCorrect) cls += " correct-opt";
+        else if (chosen === oIdx && !opt.isCorrect) cls += " wrong-opt";
+      }
+      const checkedAttr = chosen === oIdx ? "checked" : "";
+      const disabledAttr = isGraded ? "disabled" : "";
+      optsHtml += `
+        <label class="${cls}">
+          <input type="radio" name="q_${idx}" value="${oIdx}" ${checkedAttr} ${disabledAttr} onchange="selectAnswer(${idx}, ${oIdx})">
+          <span><strong>${letters[oIdx]}.</strong> ${opt.text}</span>
+        </label>
+      `;
+    });
+
+    let feedbackHtml = "";
+    if (showFeedback) {
+      if (isCorrect) {
+        feedbackHtml = `<div class="feedback-note ok">Correct! (${letters[correctIdx]}. ${item.exp})</div>`;
+      } else {
+        const statusPrefix = chosen === undefined ? "Unanswered." : "Incorrect.";
+        feedbackHtml = `<div class="feedback-note bad">${statusPrefix} Correct Answer: <strong>${letters[correctIdx]}. ${item.exp}</strong></div>`;
+      }
+    }
+
+    card.innerHTML = `
+      <div class="q-header">
+        <span class="q-badge">${CATEGORY_NAMES[item.cat]}</span>
+        <span style="font-size:0.82rem; color:var(--muted); font-weight:600;">Question ${idx + 1} of ${activeQuiz.length}</span>
+      </div>
+      <div class="q-title">${idx + 1}. ${item.q}</div>
+      <div class="options-list">${optsHtml}</div>
+      ${feedbackHtml}
+    `;
+    container.appendChild(card);
+  });
+}
+
+function selectAnswer(qIdx, optIdx) {
+  if (isGraded) return;
+  userAnswers[qIdx] = optIdx;
+  updateProgress();
+  if (document.getElementById("instantMode").checked) {
+    renderQuiz();
+  } else {
+    const cards = document.querySelectorAll(".question-card");
+    if (cards[qIdx]) {
+      const labels = cards[qIdx].querySelectorAll(".option-item");
+      labels.forEach((lbl, idx) => lbl.classList.toggle("selected", idx === optIdx));
+    }
+  }
+}
+
+function updateProgress() {
+  const answeredCount = Object.keys(userAnswers).length;
+  document.getElementById("progressPill").textContent = `Answered: ${answeredCount} / ${activeQuiz.length}`;
+}
+
+function gradeQuiz() {
+  if (activeQuiz.length === 0) return;
+  isGraded = true;
+
+  let correctCount = 0;
+  const catStats = {};
+
+  activeQuiz.forEach((item, idx) => {
+    if (!catStats[item.cat]) catStats[item.cat] = { right: 0, total: 0 };
+    catStats[item.cat].total += 1;
+    const correctIdx = item.opts.findIndex(o => o.isCorrect);
+    if (userAnswers[idx] === correctIdx) {
+      correctCount += 1;
+      catStats[item.cat].right += 1;
+    }
+  });
+
+  const pct = Math.round((correctCount / activeQuiz.length) * 100);
+  const name = document.getElementById("studentName").value.trim();
+  document.getElementById("resultHeaderLabel").textContent = name ? `Results for ${name}` : "Quiz Results";
+  document.getElementById("scoreBig").textContent = `${correctCount} / ${activeQuiz.length} (${pct}%)`;
+
+  const breakdownEl = document.getElementById("catBreakdown");
+  breakdownEl.innerHTML = "";
+  Object.keys(catStats).sort().forEach(catKey => {
+    const st = catStats[catKey];
+    const cPct = Math.round((st.right / st.total) * 100);
+    const div = document.createElement("div");
+    div.className = "cat-stat";
+    div.innerHTML = `<strong>${CATEGORY_NAMES[catKey]}</strong>${st.right} / ${st.total} (${cPct}%)`;
+    breakdownEl.appendChild(div);
+  });
+
+  document.getElementById("resultsBanner").classList.add("visible");
+  if (correctCount < activeQuiz.length) {
+    document.getElementById("missedOnlyBtn").style.display = "inline-block";
+  }
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function toggleMissedFilter() {
+  showMissedOnly = !showMissedOnly;
+  document.getElementById("missedOnlyBtn").textContent = showMissedOnly ? "Show All Questions" : "Show Missed Only";
+  renderQuiz();
+}
+
+function retryMissed() {
+  const missed = [];
+  activeQuiz.forEach((item, idx) => {
+    const correctIdx = item.opts.findIndex(o => o.isCorrect);
+    if (userAnswers[idx] !== correctIdx) {
+      missed.push({
+        cat: item.cat,
+        q: item.q,
+        ans: correctIdx,
+        exp: item.exp,
+        opts: item.opts.map(o => o.text)
+      });
+    }
+  });
+  if (missed.length === 0) {
+    alert("You didn't miss any questions on this test!");
+    return;
+  }
+  startNewQuiz(missed);
+}
+
+startNewQuiz();
+</script>
+</body>
+</html>
